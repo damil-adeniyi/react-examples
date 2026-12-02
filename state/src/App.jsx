@@ -3,9 +3,13 @@ import './App.css';
 
 const COLORS = ['pink', 'green', 'blue', 'yellow', 'purple'];
 
+
+
 function App() {
   const [backgroundColor, setBackgroundColor] = useState(COLORS[0]);
-  const [bgChange, setBgChange]  = useState(0)
+  const [bgChange, setBgChange] = useState(0)
+  const [query, setQuery] = useState('')
+  const[query1, setQuery1] =useState('')
 
   const onButtonClick = (color) => () => {
     setBackgroundColor(color);
@@ -16,6 +20,14 @@ function App() {
     setBgChange(() => bgChange + 1)
   } 
 
+  function handleText (e) {
+    setQuery(e.target.value);
+  }
+
+  function handleText1 (e) {
+    setQuery1(e.target.value);
+  }
+
   return (
     <div
       className="App"
@@ -23,6 +35,7 @@ function App() {
         backgroundColor,
       }}
     >
+      
       <div>Color change: { bgChange}</div>
 
       {COLORS.map((color) => (
@@ -35,8 +48,54 @@ function App() {
           {color}
         </button>
       ))}
+
+       <FirstName
+        value={query}
+        onChange={handleText} />
+      <LastName
+        value={query1}
+        onChange={handleText1} />
+      <h1>{query} {query1 }</h1>
     </div>
   );
 }
+
+
+function FirstName({value, onChange}) {
+
+  return (
+    <>
+     <label>
+      First Name:
+      <input
+        value={value}
+        onChange={onChange}
+      />      
+    </label>
+    </>
+   
+
+  )
+}
+
+function LastName({value, onChange}) {
+
+  return (
+    <>
+     <label>
+      Last Name:
+      <input
+        value={value}
+        onChange={onChange}
+      />      
+    </label>
+    </>
+   
+
+  )
+}
+
+
+
 
 export default App;
