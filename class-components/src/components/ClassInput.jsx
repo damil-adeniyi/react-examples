@@ -51,17 +51,28 @@ class ClassInput extends Component {
           <button type="submit">Submit</button>
         </form>
         <h4>All the tasks!</h4>
+        <Count value={this.state.todos.length} />
         {/* The list of all the To-Do's, displayed */}
         <ul>
           {this.state.todos.map((todo, index) => (
             <li key={index}>
               {todo}
-            <button onClick={() => this.handleDelete(index)}>Delete</button>
+              <button onClick={() => this.handleDelete(index)}>Delete</button>
             </li>
           ))}
         </ul>
       </section>
     );
+  }
+}
+
+class Count extends Component {
+  constructor(props) {
+    super(props);
+  }
+
+  render() {
+    return <p>Tasks: {this.props.value}</p>;
   }
 }
 
