@@ -28,6 +28,13 @@ class ClassInput extends Component {
     }));
   }
 
+  handleDelete(indexToRemove) {
+    this.setState((state) => ({
+      todos: state.todos.filter((_, index) => index !== indexToRemove),
+      inputVal: '',
+    }));
+  }
+
   render() {
     return (
       <section>
@@ -46,8 +53,11 @@ class ClassInput extends Component {
         <h4>All the tasks!</h4>
         {/* The list of all the To-Do's, displayed */}
         <ul>
-          {this.state.todos.map((todo) => (
-            <li key={todo}>{todo}</li>
+          {this.state.todos.map((todo, index) => (
+            <li key={index}>
+              {todo}
+            <button onClick={() => this.handleDelete(index)}>Delete</button>
+            </li>
           ))}
         </ul>
       </section>

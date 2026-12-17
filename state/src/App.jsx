@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './App.css';
 
 const COLORS = ['pink', 'green', 'blue', 'yellow', 'purple'];
@@ -9,7 +9,18 @@ function App() {
   const [backgroundColor, setBackgroundColor] = useState(COLORS[0]);
   const [bgChange, setBgChange] = useState(0)
   const [query, setQuery] = useState('')
-  const[query1, setQuery1] =useState('')
+  const [query1, setQuery1] = useState('')
+  const [counter, setCounter] = useState(0);
+
+  useEffect(() => {
+     const key = setInterval(() => {
+    setCounter(count => count + 1)
+     }, 1000);
+    
+    return () => {
+      clearInterval(key);
+    };
+  }, [])
 
   const onButtonClick = (color) => () => {
     setBackgroundColor(color);
@@ -35,8 +46,9 @@ function App() {
         backgroundColor,
       }}
     >
+      <p>Counter: {counter} sec</p>
       
-      <div>Color change: { bgChange}</div>
+      <div>Color change: {bgChange}</div>
 
       {COLORS.map((color) => (
         <button
@@ -59,7 +71,6 @@ function App() {
     </div>
   );
 }
-
 
 function FirstName({value, onChange}) {
 
